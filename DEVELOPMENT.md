@@ -15,12 +15,12 @@ git checkout -b feat/new-glow-effects
 # Make your changes (code, tests, documentation)...
 
 # When ready to create a release candidate:
-npm run feature:patch  # or minor/major as appropriate
+pnpm feature:patch  # or minor/major as appropriate
 ```
 
 **What the feature script does:**
 
-- Builds and packages the extension (`npm run package`)
+- Builds and packages the extension (`pnpm package`)
 - Bumps the version in `package.json` and `package-lock.json`
 - Commits the version change with a standardized message
 - Pushes the feature branch to origin
@@ -43,20 +43,20 @@ git checkout master
 git pull origin master
 
 # Create and push a git tag to trigger CI/CD publishing
-npm run release:current
+pnpm release:current
 ```
 
 ### Feature Development Scripts
 
 The project includes automated feature development scripts that handle the complete workflow:
 
-- **`npm run feature:patch`** - Complete workflow with patch version bump (1.0.0 → 1.0.1)
-- **`npm run feature:minor`** - Complete workflow with minor version bump (1.0.0 → 1.1.0)
-- **`npm run feature:major`** - Complete workflow with major version bump (1.0.0 → 2.0.0)
+- **`pnpm feature:patch`** - Complete workflow with patch version bump (1.0.0 → 1.0.1)
+- **`pnpm feature:minor`** - Complete workflow with minor version bump (1.0.0 → 1.1.0)
+- **`pnpm feature:major`** - Complete workflow with major version bump (1.0.0 → 2.0.0)
 
 Each script performs:
 
-1. `npm run package` - Build and package the extension
+1. `pnpm package` - Build and package the extension
 2. Version bump (patch/minor/major)
 3. Git add both `package.json` and `package-lock.json`
 4. Git commit with standardized message
@@ -69,13 +69,13 @@ If you need more granular control, you can use individual scripts:
 
 ```bash
 # Version-only operations (no git operations)
-npm run version:patch   # Just bump patch version in package.json
-npm run version:minor   # Just bump minor version in package.json
-npm run version:major   # Just bump major version in package.json
+pnpm version:patch   # Just bump patch version in package.json
+pnpm version:minor   # Just bump minor version in package.json
+pnpm version:major   # Just bump major version in package.json
 
 # Release operations (git tag and push)
-npm run release:tag     # Create and push git tag for current version
-npm run release:current # Alias for release:tag
+pnpm release:tag     # Create and push git tag for current version
+pnpm release:current # Alias for release:tag
 ```
 
 ## Testing
@@ -84,27 +84,27 @@ npm run release:current # Alias for release:tag
 
 ```bash
 # Install dependencies
-npm ci
+pnpm install --frozen-lockfile
 
 # Run type checking
-npm run check-types
+pnpm check-types
 
 # Run linting
-npm run lint
+pnpm lint
 
 # Build the extension
-npm run package
+pnpm package
 
 # Run all tests
-npm test
+pnpm test
 ```
 
 ### Test Scripts Available
 
-- `npm run check-types` - TypeScript type checking without compilation
-- `npm run lint` - ESLint code quality checks
-- `npm run test` - Run the full test suite
-- `npm run pretest` - Runs cleanup, compilation, and lint before tests
+- `pnpm check-types` - TypeScript type checking without compilation
+- `pnpm lint` - ESLint code quality checks
+- `ppnpm test` - Run the full test suite
+- `pnpm pretest` - Runs cleanup, compilation, and lint before tests
 
 ### Test Structure
 
@@ -122,12 +122,12 @@ For active development, you can use watch modes:
 
 ```bash
 # Watch TypeScript compilation and esbuild
-npm run watch
+pnpm watch
 
 # Or run individually:
-npm run watch:tsc     # TypeScript watch mode
-npm run watch:esbuild # esbuild watch mode
-npm run watch-tests   # Test compilation watch mode
+pnpm watch:tsc     # TypeScript watch mode
+pnpm watch:esbuild # esbuild watch mode
+pnpm watch-tests   # Test compilation watch mode
 ```
 
 ## CI/CD Pipeline
@@ -161,16 +161,16 @@ Runs only when a git tag with format `v*` is pushed (after tests pass):
 
 The pipeline uses a manual version management approach with git tags:
 
-1. **Update package.json**: Use `npm version` to update the version in `package.json` using semantic versioning
+1. **Update package.json**: Use `pnpm version` to update the version in `package.json` using semantic versioning
 2. **Commit changes**: Commit your changes including the version bump
-3. **Create git tag**: The `npm version` command automatically creates a git tag with the format `v{major}.{minor}.{patch}`
+3. **Create git tag**: The `pnpm version` command automatically creates a git tag with the format `v{major}.{minor}.{patch}`
 4. **Push tag**: Push the tag to trigger the publishing pipeline
 
 #### Example Version Management:
 
 ```bash
 # On feature branch - bump version with your changes
-npm version patch  # Creates commit and tag automatically
+pnpm version patch  # Creates commit and tag automatically
 git push origin feat/my-feature --no-tags  # Push branch without tag
 
 # After PR is merged to master:
@@ -194,47 +194,47 @@ To enable automatic publishing, you need to configure the `VSCE_PAT` secret in G
 You can still publish manually using the legacy vsce commands if needed:
 
 ```bash
-npm run vsce:publish    # Direct publish (bypasses automation)
+pnpm vsce:publish    # Direct publish (bypasses automation)
 ```
 
 However, the recommended approach is to use the automated pipeline with git tags as described above.
 
 ## Automated Scripts
 
-The following npm scripts are available to streamline development:
+The following package scripts are available to streamline development:
 
 ### Feature Development Scripts
 
 ```bash
 # Complete automated feature development workflow
-npm run feature:patch   # Build → patch version bump → commit → push → create PR
-npm run feature:minor   # Build → minor version bump → commit → push → create PR
-npm run feature:major   # Build → major version bump → commit → push → create PR
+pnpm feature:patch   # Build → patch version bump → commit → push → create PR
+pnpm feature:minor   # Build → minor version bump → commit → push → create PR
+pnpm feature:major   # Build → major version bump → commit → push → create PR
 ```
 
 ### Version Management Scripts
 
 ```bash
 # Version-only operations (no git operations)
-npm run version:patch   # Bump patch version in package.json only
-npm run version:minor   # Bump minor version in package.json only
-npm run version:major   # Bump major version in package.json only
+pnpm version:patch   # Bump patch version in package.json only
+pnpm version:minor   # Bump minor version in package.json only
+pnpm version:major   # Bump major version in package.json only
 ```
 
 ### Release Scripts
 
 ```bash
 # Git tag operations for triggering CI/CD publishing
-npm run release:tag     # Create and push git tag for current version
-npm run release:current # Alias for release:tag
+pnpm release:tag     # Create and push git tag for current version
+pnpm release:current # Alias for release:tag
 ```
 
 ### How the Scripts Work
 
 **Feature Scripts (`feature:*`):**
 
-1. Run `npm run package` to build the extension
-2. Bump version using `npm version` (patch/minor/major)
+1. Run `pnpm package` to build the extension
+2. Bump version using `pnpm version` (patch/minor/major)
 3. Stage both `package.json` and `package-lock.json`
 4. Commit with message: `"chore: bump version to {version}"`
 5. Push the current branch to origin
@@ -242,7 +242,7 @@ npm run release:current # Alias for release:tag
 
 **Version Scripts (`version:*`):**
 
-- Only update the version in `package.json` using `npm version --no-git-tag-version`
+- Only update the version in `package.json` using `pnpm version --no-git-tag-version`
 - No git operations performed
 
 **Release Scripts (`release:*`):**
@@ -254,23 +254,23 @@ npm run release:current # Alias for release:tag
 
 ### Core Build Scripts
 
-- `npm run compile` - Compile TypeScript and run checks
-- `npm run package` - Build production package
-- `npm run vscode:prepublish` - Prepublish hook (runs package)
-- `npm run clean` - Clean build artifacts
-- `npm run clean-test` - Clean test artifacts
+- `pnpm compile` - Compile TypeScript and run checks
+- `pnpm package` - Build production package
+- `pnpm vscode:prepublish` - Prepublish hook (runs package)
+- `pnpm clean` - Clean build artifacts
+- `pnpm clean-test` - Clean test artifacts
 
 ### Legacy VSCE Scripts
 
-- `npm run vsce:package` - Create VSIX package
-- `npm run vsce:publish` - Direct publish to marketplace (bypasses automation)
+- `pnpm vsce:package` - Create VSIX package
+- `pnpm vsce:publish` - Direct publish to marketplace (bypasses automation)
 
 ### Development Scripts
 
-- `npm run watch` - Run all watch modes in parallel
-- `npm run watch:esbuild` - Watch and rebuild with esbuild
-- `npm run watch:tsc` - Watch TypeScript compilation
-- `npm run compile-tests` - Compile test files
+- `pnpm watch` - Run all watch modes in parallel
+- `pnpm watch:esbuild` - Watch and rebuild with esbuild
+- `pnpm watch:tsc` - Watch TypeScript compilation
+- `pnpm compile-tests` - Compile test files
 
 ## Project Structure
 
